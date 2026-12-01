@@ -279,7 +279,7 @@ def html_to_md(html_text: str) -> str:
 # ---------------------------------------------------------------------------
 
 _FOTOLIFE_RE = re.compile(
-    r"\[f:id:([A-Za-z0-9_-]+):(\d{14})[a-z](?::plain)?(?::image)?\]"
+    r"\[f:id:([A-Za-z0-9_-]+):(\d{14})([a-z])(?::plain)?(?::image)?\]"
 )
 
 
@@ -288,9 +288,11 @@ def fotolife_to_image(text: str) -> str:
 
     def repl(m: re.Match[str]) -> str:
         user, ts = m.group(1), m.group(2)
+        # 末尾文字が形式を示す (p = PNG)。CDN 上のファイル名は拡張子だけが変わる
+        ext = "png" if m.group(3) == "p" else "jpg"
         url = (
             f"https://cdn-ak.f.st-hatena.com/images/fotolife/"
-            f"{user[0]}/{user}/{ts[:8]}/{ts}.jpg"
+            f"{user[0]}/{user}/{ts[:8]}/{ts}.{ext}"
         )
         return f"![]({url})"
 

@@ -53,13 +53,18 @@ def test_markdown_body_and_fotolife():
     md = entry_to_markdown(load_entries()[1])
     assert "draft: true" in md
     assert "## Markdown見出し" in md
-    expected = "https://cdn-ak.f.st-hatena.com/images/fotolife/t/testuser/20261121/20261121090000.jpg"
+    expected = "https://cdn-ak.f.st-hatena.com/images/fotolife/t/testuser/20261121/20261121090000.png"
     assert f"![]({expected})" in md
 
 
 def test_fotolife_regex():
     out = fotolife_to_image("[f:id:abc:20260102030405j:plain]")
     assert out.startswith("![](https://cdn-ak.f.st-hatena.com/images/fotolife/a/abc/20260102/20260102030405.jpg)")
+
+
+def test_fotolife_png():
+    out = fotolife_to_image("[f:id:abc:20260102030405p:plain]")
+    assert out == "![](https://cdn-ak.f.st-hatena.com/images/fotolife/a/abc/20260102/20260102030405.png)"
 
 
 def test_html_to_md_table_passthrough():
